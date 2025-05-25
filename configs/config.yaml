@@ -1,0 +1,16 @@
+data:
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  labels_file: "./data/labels.csv"
+  image_size: [64, 64, 64]  # Target size for MRI volumes
+model:
+  architecture: "resnet18_3d"
+  pretrained: true
+  num_classes: 3  # e.g., Parkinson's, MS, Healthy
+training:
+  batch_size: 8
+  epochs: 50
+  learning_rate: 0.001
+  device: "cuda"
+  checkpoint_dir: "./models/saved"
+  log_dir: "./logs"
